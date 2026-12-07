@@ -71,7 +71,7 @@ services:
   # PostgreSQL - Relational database for anonymous research data donations
   # ===========================================================================
   postgres:
-    image: postgres:16-alpine@sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685
+    image: postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
     container_name: vntyper_online_postgres
     user: "postgres"
     security_opt:
@@ -107,7 +107,7 @@ services:
     build:
       context: ./backend
       dockerfile: docker/Dockerfile
-    image: ${VNTYPER_IMAGE:-ghcr.io/vntyper-org/vntyper:2.0.51@sha256:7f8b75af99f5e99283bfcf9828ba5874dc1e0d23dff7656346910f8c8bdf14ff}
+    image: ${VNTYPER_IMAGE:-ghcr.io/vntyper-org/vntyper:2.0.52@sha256:779e349424309f3bb77ee54b8302a499844bf69d83d8c0b5c7359de6f7f2d613}
     container_name: vntyper_backend_api
     # Security hardening
     security_opt:
@@ -162,7 +162,7 @@ services:
     build:
       context: ./backend
       dockerfile: docker/Dockerfile
-    image: ${VNTYPER_IMAGE:-ghcr.io/vntyper-org/vntyper:2.0.51@sha256:7f8b75af99f5e99283bfcf9828ba5874dc1e0d23dff7656346910f8c8bdf14ff}
+    image: ${VNTYPER_IMAGE:-ghcr.io/vntyper-org/vntyper:2.0.52@sha256:779e349424309f3bb77ee54b8302a499844bf69d83d8c0b5c7359de6f7f2d613}
     container_name: vntyper_online_worker_vntyper
     command: ["celery", "-A", "app.celery_app", "worker", "--loglevel=info", "--concurrency=1", "-Q", "vntyper_queue"]
     # Security hardening
@@ -205,7 +205,7 @@ services:
     build:
       context: ./backend
       dockerfile: docker/Dockerfile
-    image: ${VNTYPER_IMAGE:-ghcr.io/vntyper-org/vntyper:2.0.51@sha256:7f8b75af99f5e99283bfcf9828ba5874dc1e0d23dff7656346910f8c8bdf14ff}
+    image: ${VNTYPER_IMAGE:-ghcr.io/vntyper-org/vntyper:2.0.52@sha256:779e349424309f3bb77ee54b8302a499844bf69d83d8c0b5c7359de6f7f2d613}
     container_name: vntyper_online_worker_vntyper_long
     command: ["celery", "-A", "app.celery_app", "worker", "--loglevel=info", "--concurrency=1", "-Q", "vntyper_long_queue"]
     # Security hardening
@@ -248,7 +248,7 @@ services:
     build:
       context: ./backend
       dockerfile: docker/Dockerfile
-    image: ${VNTYPER_IMAGE:-ghcr.io/vntyper-org/vntyper:2.0.51@sha256:7f8b75af99f5e99283bfcf9828ba5874dc1e0d23dff7656346910f8c8bdf14ff}
+    image: ${VNTYPER_IMAGE:-ghcr.io/vntyper-org/vntyper:2.0.52@sha256:779e349424309f3bb77ee54b8302a499844bf69d83d8c0b5c7359de6f7f2d613}
     container_name: vntyper_online_worker
     command: ["celery", "-A", "app.celery_app", "worker", "--loglevel=info", "-Q", "celery"]
     # Security hardening
@@ -291,7 +291,7 @@ services:
     build:
       context: ./backend
       dockerfile: docker/Dockerfile
-    image: ${VNTYPER_IMAGE:-ghcr.io/vntyper-org/vntyper:2.0.51@sha256:7f8b75af99f5e99283bfcf9828ba5874dc1e0d23dff7656346910f8c8bdf14ff}
+    image: ${VNTYPER_IMAGE:-ghcr.io/vntyper-org/vntyper:2.0.52@sha256:779e349424309f3bb77ee54b8302a499844bf69d83d8c0b5c7359de6f7f2d613}
     container_name: vntyper_online_beat
     command: ["celery", "-A", "app.celery_app", "beat", "--loglevel=info", "-s", "/tmp/celerybeat-schedule"]
     # Security hardening
