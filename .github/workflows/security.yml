@@ -28,13 +28,15 @@ concurrency:
 
 permissions:
   contents: read
-  security-events: write
 
 jobs:
   # One job, one runner: the scans take seconds each, while every extra job
   # waits minutes for a runner slot on the free plan. `!cancelled()` keeps each
   # scan running and uploading even when an earlier one fails.
   scan:
+    permissions:
+      contents: read
+      security-events: write
     name: Security Scan
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -42,6 +44,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
           # Full history needed for Gitleaks to scan all commits
           fetch-depth: 0
 
