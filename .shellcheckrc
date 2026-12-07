@@ -8,9 +8,6 @@
 # Note: Auto-detected from shebang, but set default for scripts without one
 shell=bash
 
-# Severity level: error, warning, info, style
-severity=warning
-
 # Enable optional checks
 # See: https://github.com/koalaman/shellcheck/wiki/optional
 enable=add-default-case
