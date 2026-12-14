@@ -75,27 +75,27 @@ services:
   # Backend Services - Production Environment File Overrides
   # ===========================================================================
   backend_api:
-    image: ${VNTYPER_IMAGE:-ghcr.io/vntyper-org/vntyper:2.0.51@sha256:7f8b75af99f5e99283bfcf9828ba5874dc1e0d23dff7656346910f8c8bdf14ff}
+    image: ${VNTYPER_IMAGE:-ghcr.io/vntyper-org/vntyper:2.0.53@sha256:048b3cfd79c0fabc61104bd476e94ab56b1a4afdc5b77835d1d405a56edf4882}
     env_file:
       - ${ENV_FILE:-.env.production}
 
   backend_worker_vntyper:
-    image: ${VNTYPER_IMAGE:-ghcr.io/vntyper-org/vntyper:2.0.51@sha256:7f8b75af99f5e99283bfcf9828ba5874dc1e0d23dff7656346910f8c8bdf14ff}
+    image: ${VNTYPER_IMAGE:-ghcr.io/vntyper-org/vntyper:2.0.53@sha256:048b3cfd79c0fabc61104bd476e94ab56b1a4afdc5b77835d1d405a56edf4882}
     env_file:
       - ${ENV_FILE:-.env.production}
 
   backend_worker_vntyper_long:
-    image: ${VNTYPER_IMAGE:-ghcr.io/vntyper-org/vntyper:2.0.51@sha256:7f8b75af99f5e99283bfcf9828ba5874dc1e0d23dff7656346910f8c8bdf14ff}
+    image: ${VNTYPER_IMAGE:-ghcr.io/vntyper-org/vntyper:2.0.53@sha256:048b3cfd79c0fabc61104bd476e94ab56b1a4afdc5b77835d1d405a56edf4882}
     env_file:
       - ${ENV_FILE:-.env.production}
 
   backend_worker:
-    image: ${VNTYPER_IMAGE:-ghcr.io/vntyper-org/vntyper:2.0.51@sha256:7f8b75af99f5e99283bfcf9828ba5874dc1e0d23dff7656346910f8c8bdf14ff}
+    image: ${VNTYPER_IMAGE:-ghcr.io/vntyper-org/vntyper:2.0.53@sha256:048b3cfd79c0fabc61104bd476e94ab56b1a4afdc5b77835d1d405a56edf4882}
     env_file:
       - ${ENV_FILE:-.env.production}
 
   backend_beat:
-    image: ${VNTYPER_IMAGE:-ghcr.io/vntyper-org/vntyper:2.0.51@sha256:7f8b75af99f5e99283bfcf9828ba5874dc1e0d23dff7656346910f8c8bdf14ff}
+    image: ${VNTYPER_IMAGE:-ghcr.io/vntyper-org/vntyper:2.0.53@sha256:048b3cfd79c0fabc61104bd476e94ab56b1a4afdc5b77835d1d405a56edf4882}
     env_file:
       - ${ENV_FILE:-.env.production}
 
